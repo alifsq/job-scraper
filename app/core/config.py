@@ -29,5 +29,13 @@ class Settings(BaseSettings):
     upload_dir: Path
     max_upload_size: int
 
+    # Gmail OAuth
+    google_client_id: str | None = None
+    google_client_secret: str | None = None
+    google_redirect_uri: str = (
+        "http://localhost:8001/api/v1/email-sender/oauth/callback"
+    )
+    gmail_token_path: Path = BASE_DIR / "storage" / "gmail" / "token.json"
+
 
 settings = Settings()

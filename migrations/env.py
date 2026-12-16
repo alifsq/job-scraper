@@ -14,6 +14,9 @@ import app.modules.jobs.models
 import app.modules.resumes.models
 import app.modules.skills.models
 import app.modules.sources.models
+import app.modules.applications.models
+import app.modules.email_templates.models
+import app.modules.application_emails.models
 
 config = context.config
 

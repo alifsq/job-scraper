@@ -79,3 +79,5 @@ media/
 # =========================
 .DS_Store
 Thumbs.db
+
+storage/gmail/

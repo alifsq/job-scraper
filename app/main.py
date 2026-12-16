@@ -11,6 +11,10 @@ from app.modules.scraper.routes import router as scraper_router
 from app.modules.resumes.routes import router as resumes_router
 from app.modules.skills.routes import router as skills_router
 from app.modules.matching.routes import router as matching_router
+from app.modules.applications.routes import router as applications_router
+from app.modules.email_templates.routes import router as email_templates_router
+from app.modules.application_emails.routes import router as application_emails_router
+from app.modules.email_sender.routes import router as email_sender_router
 
 app = FastAPI(title=settings.app_name, version=settings.app_version)
 
@@ -21,6 +25,10 @@ app.include_router(scraper_router, prefix=settings.api_v1_prefix)
 app.include_router(resumes_router, prefix=settings.api_v1_prefix)
 app.include_router(skills_router, prefix=settings.api_v1_prefix)
 app.include_router(matching_router, prefix=settings.api_v1_prefix)
+app.include_router(applications_router, prefix=settings.api_v1_prefix)
+app.include_router(email_templates_router, prefix=settings.api_v1_prefix)
+app.include_router(application_emails_router, prefix=settings.api_v1_prefix)
+app.include_router(email_sender_router, prefix=settings.api_v1_prefix)
 
 
 @app.get("/")

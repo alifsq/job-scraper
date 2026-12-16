@@ -113,10 +113,7 @@ async def create_skill(
     return await handler.create_skill(payload.name)
 
 
-@router.get(
-    "/",
-    response_model=dict,
-)
+@router.get("/",response_model=dict)
 async def list_skills(
     offset: int = Query(0, ge=0),
     limit: int = Query(20, ge=1, le=100),
@@ -125,10 +122,7 @@ async def list_skills(
     return await handler.list_skills(offset, limit)
 
 
-@router.get(
-    "/{skill_id}",
-    response_model=SkillResponse,
-)
+@router.get("/{skill_id}",response_model=SkillResponse)
 async def get_skill(
     skill_id: int,
     handler: SkillHandler = Depends(get_handler),
